@@ -1,0 +1,682 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SpaceDetail from '../components/SpaceDetail.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+type SpaceInfo = {
+	index: string;
+	name: string;
+	type: string;
+	description: string;
+	idealFor: string;
+	focus: string;
+	interaction: string;
+	equipment: string[];
+	visual: 'open' | 'focus' | 'meeting' | 'lounge';
+};
+
+const spaces: SpaceInfo[] = [
+	{
+		index: '01',
+		name: 'Open Workspace',
+		type: 'SHARE & CREATE',
+		description:
+			'自然な活気を感じながら、自分のペースで仕事を進められるオープンエリアです。席を選びやすく、短時間の作業から一日の利用まで幅広く使えます。',
+		idealFor: '企画、資料作成、メール対応など、適度な活気がほしい仕事',
+		focus: '中 — 周囲の気配を感じながら作業できる',
+		interaction: '近い — 会話やちょっとした相談が始まりやすい',
+		equipment: ['高速Wi-Fi', '電源', '共用モニター', 'フリードリンク'],
+		visual: 'open',
+	},
+	{
+		index: '02',
+		name: 'Focus Booth',
+		type: 'DEEP FOCUS',
+		description:
+			'周囲の視線と音が気になりにくい、一人用の半個室ブースです。考えをまとめたいときや、オンライン会議に集中したいときに向いています。',
+		idealFor: '資料の読み込み、執筆、設計、オンライン会議',
+		focus: '高 — 周囲を気にせず、一つの仕事に集中しやすい',
+		interaction: '遠い — 一人の時間を保ちやすい',
+		equipment: ['半個室', '電源', 'デスクライト', '通話対応'],
+		visual: 'focus',
+	},
+	{
+		index: '03',
+		name: 'Meeting Room',
+		type: 'MEET & DECIDE',
+		description:
+			'チームでの議論から意思決定まで、会話に集中できる予約制の個室です。資料を共有しながら、短い時間でも密度の高い打ち合わせができます。',
+		idealFor: 'チーム会議、プレゼンテーション、オンライン商談',
+		focus: '高 — チームの会話に集中できる',
+		interaction: 'チーム内 — 周囲と分かれた環境で話せる',
+		equipment: ['モニター', 'ホワイトボード', 'Web会議機器', '予約制'],
+		visual: 'meeting',
+	},
+	{
+		index: '04',
+		name: 'Community Lounge',
+		type: 'PAUSE & CONNECT',
+		description:
+			'仕事の合間に気分を切り替えたり、利用者同士で気軽に話したりできる共用ラウンジです。短い休憩が、次のアイデアにつながることもあります。',
+		idealFor: '休憩、短い相談、カジュアルな打ち合わせ、情報交換',
+		focus: '低 — 作業よりも休憩や会話に向いている',
+		interaction: '近い — 無理のない範囲で人とつながれる',
+		equipment: ['ソファ席', 'カフェテーブル', 'フリードリンク', 'ライブラリー'],
+		visual: 'lounge',
+	},
+];
+
+const workModes = [
+	{
+		number: '01',
+		label: 'FOCUS',
+		title: '静かに集中する',
+		description: '考えることに時間を使いたい日は、周囲から適度に離れた場所へ。',
+		space: 'Focus Booth',
+	},
+	{
+		number: '02',
+		label: 'CREATE',
+		title: '活気の中で考える',
+		description: '周囲の気配を感じながら、発想を広げたい日はオープンな場所へ。',
+		space: 'Open Workspace',
+	},
+	{
+		number: '03',
+		label: 'COLLABORATE',
+		title: 'チームで決める',
+		description: '会話と意思決定に集中したいときは、チームだけで使える場所へ。',
+		space: 'Meeting Room',
+	},
+];
+
+const dayFlow = [
+	{
+		time: '09:00',
+		place: 'OPEN WORKSPACE',
+		title: '一日の仕事を整理する',
+		description: 'ほどよい活気の中で、メールを確認し、今日進めることを決めます。',
+	},
+	{
+		time: '10:30',
+		place: 'FOCUS BOOTH',
+		title: '考える仕事に集中する',
+		description: '環境を切り替え、企画書や設計など、深く考える仕事に向き合います。',
+	},
+	{
+		time: '14:00',
+		place: 'MEETING ROOM',
+		title: 'チームで方向を決める',
+		description: '資料を共有しながら話し合い、次に進むための判断をまとめます。',
+	},
+	{
+		time: '16:30',
+		place: 'COMMUNITY LOUNGE',
+		title: '会話で視点を切り替える',
+		description: '飲み物を片手にひと息つき、短い会話から新しい視点を得ます。',
+	},
+];
+
+const facilities = [
+	{
+		label: 'NETWORK',
+		title: '高速Wi-Fi',
+		description: '日常の作業やオンライン会議を支える安定した通信環境です。',
+	},
+	{
+		label: 'POWER',
+		title: '各席の電源',
+		description: '主要なワークエリアの各席で電源を利用できます。',
+	},
+	{
+		label: 'DISPLAY',
+		title: 'モニター',
+		description: '資料確認や複数画面での作業に使える共用モニターを用意しています。',
+	},
+	{
+		label: 'DRINK',
+		title: 'フリードリンク',
+		description: 'コーヒーやお茶を、仕事や休憩の合間に自由に楽しめます。',
+	},
+	{
+		label: 'PRINT',
+		title: '複合機',
+		description: '必要な資料をその場で印刷・スキャンできます。',
+	},
+	{
+		label: 'SECURITY',
+		title: 'ロッカー',
+		description: '月額利用者向けに、仕事道具を保管できるロッカーを用意しています。',
+	},
+];
+---
+
+<BaseLayout
+	title="SPACES | NOVA BASEの空間"
+	description="NOVA BASEのOpen Workspace、Focus Booth、Meeting Room、Community Loungeをご紹介します。仕事の目的に合う空間をお選びください。"
+>
+	<section class="spaces-hero" aria-labelledby="spaces-hero-title">
+		<div class="container spaces-hero__grid">
+			<div class="spaces-hero__content">
+				<p class="spaces-hero__eyebrow">SPACES / FIND YOUR WORK MODE</p>
+				<h1 id="spaces-hero-title">
+					<span>今日の仕事に、</span>
+					<span class="spaces-hero__accent">合う場所を選ぶ。</span>
+				</h1>
+				<p class="spaces-hero__lead">
+					深く考える、アイデアを広げる、チームで決める。NOVA BASEでは、仕事の目的に合わせて過ごす場所を選べます。
+				</p>
+			</div>
+
+			<div class="space-map" aria-hidden="true">
+				<p class="space-map__label">NOVA BASE / FLOOR MODE</p>
+				<div class="space-map__grid">
+					<div class="space-map__zone space-map__zone--open"><span>OPEN</span></div>
+					<div class="space-map__zone space-map__zone--focus"><span>FOCUS</span></div>
+					<div class="space-map__zone space-map__zone--meeting"><span>MEET</span></div>
+					<div class="space-map__zone space-map__zone--lounge"><span>LOUNGE</span></div>
+				</div>
+				<p class="space-map__note">MOVE WITH YOUR WORK</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="spaces-section" aria-labelledby="modes-title">
+		<div class="container">
+			<SectionHeading
+				id="modes-title"
+				eyebrow="CHOOSE BY PURPOSE"
+				title={['仕事の目的から、', '場所を選ぶ。']}
+				description="決まった席で一日を過ごすのではなく、仕事の内容に合わせて環境を切り替えられます。"
+			/>
+
+			<div class="mode-grid">
+				{
+					workModes.map(({ number, label, title, description, space }) => (
+						<article class="mode-card">
+							<div class="mode-card__meta" aria-hidden="true">
+								<span>{number}</span>
+								<span>{label}</span>
+							</div>
+							<h3>{title}</h3>
+							<p>{description}</p>
+							<p class="mode-card__space">{space}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="spaces-section spaces-section--surface" aria-labelledby="details-title">
+		<div class="container">
+			<SectionHeading
+				id="details-title"
+				eyebrow="EXPLORE THE SPACES"
+				title={['それぞれの空間を、', '詳しく見る。']}
+				description="集中のしやすさや人との距離感まで、利用する場面を想像しながら比べてみてください。"
+			/>
+
+			<div class="space-details">
+				{
+					spaces.map((space, index) => (
+						<SpaceDetail
+							index={space.index}
+							name={space.name}
+							type={space.type}
+							description={space.description}
+							idealFor={space.idealFor}
+							focus={space.focus}
+							interaction={space.interaction}
+							equipment={space.equipment}
+							visual={space.visual}
+							reverse={index % 2 !== 0}
+						/>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="spaces-section" aria-labelledby="day-title">
+		<div class="container day-layout">
+			<div class="day-layout__intro">
+				<SectionHeading
+					id="day-title"
+					eyebrow="A DAY AT NOVA BASE"
+					title={['場所を変えると、', '一日が整う。']}
+					description="一つの場所に留まらず、仕事の流れに合わせて空間を使い分ける一日の例です。"
+				/>
+			</div>
+
+			<ol class="day-flow">
+				{
+					dayFlow.map(({ time, place, title, description }) => (
+						<li>
+							<div class="day-flow__time">
+								<time datetime={time}>{time}</time>
+								<span>{place}</span>
+							</div>
+							<div class="day-flow__content">
+								<h3>{title}</h3>
+								<p>{description}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="spaces-section spaces-section--facilities" aria-labelledby="facilities-title">
+		<div class="container">
+			<SectionHeading
+				id="facilities-title"
+				eyebrow="COMMON FACILITIES"
+				title={['仕事を支える、', '共通設備。']}
+				description="どの空間でも安心して仕事を続けられるよう、基本的な設備を整えています。"
+			/>
+
+			<div class="facility-grid">
+				{
+					facilities.map(({ label, title, description }) => (
+						<article class="facility-card">
+							<p class="facility-card__label">{label}</p>
+							<h3>{title}</h3>
+							<p>{description}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<ContactCTA />
+</BaseLayout>
+
+<style>
+	.spaces-hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(4.5rem, 10vw, 8rem);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.spaces-hero::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 3%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 3%) 1px, transparent 1px);
+		background-size: 4rem 4rem;
+		content: '';
+		mask-image: linear-gradient(to bottom, rgb(0 0 0 / 72%), transparent 92%);
+		pointer-events: none;
+	}
+
+	.spaces-hero__grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(var(--space-5), 8vw, 7rem);
+	}
+
+	.spaces-hero__content {
+		max-width: 45rem;
+	}
+
+	.spaces-hero__eyebrow {
+		margin-bottom: var(--space-3);
+		color: var(--color-accent);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.2em;
+	}
+
+	.spaces-hero h1 {
+		margin-bottom: var(--space-4);
+		color: var(--color-light);
+		font-size: clamp(3.25rem, 7.25vw, 6.4rem);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+	}
+
+	.spaces-hero h1 span {
+		display: block;
+		width: fit-content;
+		white-space: nowrap;
+	}
+
+	.spaces-hero__accent {
+		color: transparent;
+		background: linear-gradient(100deg, var(--color-light) 8%, #a9aaff 88%);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
+
+	.spaces-hero__lead {
+		max-width: 42rem;
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: clamp(1rem, 2vw, 1.14rem);
+	}
+
+	.space-map {
+		position: relative;
+		width: min(100%, 29rem);
+		aspect-ratio: 1;
+		justify-self: end;
+		overflow: hidden;
+		padding: var(--space-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background:
+			radial-gradient(circle at 58% 42%, rgb(123 124 255 / 22%), transparent 38%),
+			linear-gradient(145deg, rgb(245 240 232 / 7%), transparent 52%),
+			#101624;
+		box-shadow: 0 2rem 6rem rgb(0 0 0 / 28%);
+	}
+
+	.space-map::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 6%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 6%) 1px, transparent 1px);
+		background-size: 3rem 3rem;
+		content: '';
+		pointer-events: none;
+	}
+
+	.space-map__label,
+	.space-map__note {
+		position: absolute;
+		z-index: 2;
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.62rem;
+		font-weight: 800;
+		letter-spacing: 0.15em;
+	}
+
+	.space-map__label {
+		top: var(--space-3);
+		left: var(--space-3);
+	}
+
+	.space-map__note {
+		right: var(--space-3);
+		bottom: var(--space-3);
+	}
+
+	.space-map__grid {
+		position: absolute;
+		inset: 18% 12%;
+		display: grid;
+		grid-template-columns: 1.2fr 0.8fr;
+		grid-template-rows: 1.1fr 0.9fr;
+		gap: var(--space-1);
+		transform: perspective(38rem) rotateX(4deg) rotateZ(-3deg);
+	}
+
+	.space-map__zone {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		padding: var(--space-2);
+		border: 1px solid rgb(245 240 232 / 18%);
+		background: rgb(9 14 26 / 68%);
+	}
+
+	.space-map__zone span {
+		color: var(--color-text-muted);
+		font-size: 0.58rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+	}
+
+	.space-map__zone--open {
+		background: linear-gradient(135deg, rgb(123 124 255 / 26%), rgb(9 14 26 / 60%));
+	}
+
+	.space-map__zone--focus {
+		border-color: rgb(123 124 255 / 52%);
+	}
+
+	.space-map__zone--meeting {
+		border-radius: 50% 50% 0 0;
+	}
+
+	.space-map__zone--lounge {
+		background: radial-gradient(circle at 60% 40%, rgb(123 124 255 / 22%), rgb(9 14 26 / 72%) 64%);
+	}
+
+	.spaces-section {
+		padding-block: clamp(5rem, 10vw, 8rem);
+	}
+
+	.spaces-section--surface,
+	.spaces-section--facilities {
+		border-block: 1px solid var(--color-border);
+		background:
+			linear-gradient(135deg, rgb(123 124 255 / 6%), transparent 34%),
+			rgb(23 26 34 / 42%);
+	}
+
+	.mode-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.mode-card {
+		display: flex;
+		min-width: 0;
+		padding: clamp(var(--space-3), 3vw, var(--space-4));
+		border-top: 1px solid var(--color-border);
+		background: linear-gradient(180deg, rgb(245 240 232 / 3%), transparent);
+		flex-direction: column;
+	}
+
+	.mode-card__meta {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-bottom: var(--space-5);
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+	}
+
+	.mode-card h3 {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: 1.3rem;
+	}
+
+	.mode-card > p:not(.mode-card__space) {
+		margin-bottom: var(--space-3);
+		color: var(--color-text-muted);
+	}
+
+	.mode-card__space {
+		margin: auto 0 0;
+		padding-top: var(--space-3);
+		border-top: 1px solid var(--color-border);
+		color: var(--color-light);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.space-details {
+		margin-top: var(--space-2);
+	}
+
+	.day-layout {
+		display: grid;
+		grid-template-columns: minmax(18rem, 0.82fr) minmax(0, 1.18fr);
+		gap: clamp(var(--space-5), 9vw, 8rem);
+	}
+
+	.day-layout__intro {
+		position: sticky;
+		top: var(--space-4);
+		align-self: start;
+	}
+
+	.day-layout__intro :global(.section-heading) {
+		margin-bottom: 0;
+	}
+
+	.day-flow {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+		list-style: none;
+	}
+
+	.day-flow li {
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr);
+		gap: var(--space-3);
+		padding-block: var(--space-4);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.day-flow__time {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+	}
+
+	.day-flow__time time {
+		color: var(--color-accent);
+		font-size: 1rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+	}
+
+	.day-flow__time span {
+		color: var(--color-text-muted);
+		font-size: 0.58rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	.day-flow__content h3 {
+		margin-bottom: var(--space-1);
+		color: var(--color-light);
+		font-size: 1.2rem;
+	}
+
+	.day-flow__content p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+	}
+
+	.facility-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		border-top: 1px solid var(--color-border);
+		border-left: 1px solid var(--color-border);
+	}
+
+	.facility-card {
+		min-width: 0;
+		padding: clamp(var(--space-3), 4vw, var(--space-4));
+		border-right: 1px solid var(--color-border);
+		border-bottom: 1px solid var(--color-border);
+		background: rgb(9 14 26 / 34%);
+	}
+
+	.facility-card__label {
+		margin-bottom: var(--space-4);
+		color: var(--color-accent);
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+	}
+
+	.facility-card h3 {
+		margin-bottom: var(--space-1);
+		color: var(--color-light);
+		font-size: 1.15rem;
+	}
+
+	.facility-card > p:last-child {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.92rem;
+	}
+
+	@media (max-width: 58rem) {
+		.spaces-hero__grid,
+		.day-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.space-map {
+			width: min(100%, 27rem);
+			justify-self: center;
+		}
+
+		.mode-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.mode-card__meta {
+			margin-bottom: var(--space-3);
+		}
+
+		.day-layout {
+			gap: var(--space-4);
+		}
+
+		.day-layout__intro {
+			position: static;
+		}
+	}
+
+	@media (max-width: 48rem) {
+		.facility-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.spaces-hero {
+			padding-block: var(--space-5);
+		}
+
+		.spaces-hero__grid {
+			gap: var(--space-5);
+		}
+
+		.spaces-hero h1 {
+			font-size: clamp(2.15rem, 10.8vw, 2.8rem);
+		}
+
+		.space-map {
+			width: 100%;
+		}
+
+		.day-flow li {
+			grid-template-columns: 1fr;
+			gap: var(--space-2);
+		}
+
+		.day-flow__time {
+			flex-direction: row;
+			align-items: baseline;
+			justify-content: space-between;
+		}
+
+		.facility-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
