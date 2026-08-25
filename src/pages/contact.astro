@@ -1,0 +1,409 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const inquiryTopics = [
+	{
+		number: '01',
+		title: '見学について',
+		description: '空間の雰囲気や設備を、実際の利用前に確認したい方へ。',
+	},
+	{
+		number: '02',
+		title: '個人利用について',
+		description: '利用頻度や働き方に合うスペース、料金プランをご案内します。',
+	},
+	{
+		number: '03',
+		title: '法人・チーム利用について',
+		description: '利用人数やプロジェクトに合わせた使い方をご相談いただけます。',
+	},
+];
+---
+
+<BaseLayout
+	title="CONTACT | NOVA BASEへのお問い合わせ"
+	description="NOVA BASEの見学、個人利用、法人・チーム利用について相談できるデモお問い合わせページです。入力内容は実際には送信されません。"
+>
+	<section class="contact-hero" aria-labelledby="contact-hero-title">
+		<div class="container contact-hero__grid">
+			<div class="contact-hero__content">
+				<p class="contact-hero__eyebrow">CONTACT / START A CONVERSATION</p>
+				<h1 id="contact-hero-title">
+					<span>働き方の相談を、</span>
+					<span class="contact-hero__accent">ここから。</span>
+				</h1>
+				<p class="contact-hero__lead">
+					見学のご希望から、個人・チームでの利用相談まで。目的に合うお問い合わせ種別を選び、気になることをお知らせください。
+				</p>
+				<p class="contact-hero__demo">
+					このページはデモです。入力内容が外部へ送信されることはありません。
+				</p>
+			</div>
+
+			<div class="contact-visual" aria-hidden="true">
+				<p class="contact-visual__label">INQUIRY ROUTES / 01–03</p>
+				<div class="contact-visual__line"></div>
+				<div class="contact-visual__routes">
+					<div class="contact-visual__route">
+						<span>01</span>
+						<strong>VISIT</strong>
+						<small>見学</small>
+					</div>
+					<div class="contact-visual__route contact-visual__route--featured">
+						<span>02</span>
+						<strong>PERSONAL</strong>
+						<small>個人利用</small>
+					</div>
+					<div class="contact-visual__route">
+						<span>03</span>
+						<strong>TEAM</strong>
+						<small>法人・チーム</small>
+					</div>
+				</div>
+				<p class="contact-visual__note">DEMO FORM / NO TRANSMISSION</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="contact-section" aria-labelledby="contact-form-title">
+		<div class="container contact-layout">
+			<div class="contact-layout__intro">
+				<SectionHeading
+					id="contact-form-title"
+					eyebrow="TELL US YOUR NEEDS"
+					title={['相談したいことを、', '教えてください。']}
+					description="必須項目を入力すると、送信前の確認操作を試せます。このデモでは、スタッフからの返信はありません。"
+				/>
+
+				<div class="contact-topics" aria-label="ご相談いただける内容">
+					{
+						inquiryTopics.map(({ number, title, description }) => (
+							<article class="contact-topic">
+								<p aria-hidden="true">{number}</p>
+								<div>
+									<h3>{title}</h3>
+									<p>{description}</p>
+								</div>
+							</article>
+						))
+					}
+				</div>
+
+				<div class="contact-layout__links">
+					<p>問い合わせ前に確認する</p>
+					<div>
+						<a href="/spaces">空間を見る <span aria-hidden="true">→</span></a>
+						<a href="/pricing">料金を見る <span aria-hidden="true">→</span></a>
+					</div>
+				</div>
+			</div>
+
+			<ContactForm />
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.contact-hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(4.5rem, 10vw, 8rem);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.contact-hero::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 3%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 3%) 1px, transparent 1px);
+		background-size: 4rem 4rem;
+		content: '';
+		mask-image: linear-gradient(to bottom, rgb(0 0 0 / 72%), transparent 92%);
+		pointer-events: none;
+	}
+
+	.contact-hero__grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(var(--space-5), 8vw, 7rem);
+	}
+
+	.contact-hero__content {
+		max-width: 46rem;
+	}
+
+	.contact-hero__eyebrow {
+		margin-bottom: var(--space-3);
+		color: var(--color-accent);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.2em;
+	}
+
+	.contact-hero h1 {
+		margin-bottom: var(--space-4);
+		color: var(--color-light);
+		font-size: clamp(3.25rem, 7.25vw, 6.4rem);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+	}
+
+	.contact-hero h1 span {
+		display: block;
+		width: fit-content;
+		white-space: nowrap;
+	}
+
+	.contact-hero__accent {
+		color: transparent;
+		background: linear-gradient(100deg, var(--color-light) 8%, #a9aaff 88%);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
+
+	.contact-hero__lead {
+		max-width: 42rem;
+		margin-bottom: var(--space-3);
+		color: var(--color-text-muted);
+		font-size: clamp(1rem, 2vw, 1.14rem);
+	}
+
+	.contact-hero__demo {
+		display: inline-flex;
+		margin-bottom: 0;
+		padding: 0.45rem 0.7rem;
+		border: 1px solid rgb(123 124 255 / 42%);
+		border-radius: 999px;
+		background: rgb(123 124 255 / 8%);
+		color: var(--color-light);
+		font-size: 0.74rem;
+	}
+
+	.contact-visual {
+		position: relative;
+		width: min(100%, 30rem);
+		aspect-ratio: 1;
+		justify-self: end;
+		overflow: hidden;
+		padding: var(--space-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background:
+			radial-gradient(circle at 50% 48%, rgb(123 124 255 / 22%), transparent 38%),
+			linear-gradient(145deg, rgb(245 240 232 / 7%), transparent 52%),
+			#101624;
+		box-shadow: 0 2rem 6rem rgb(0 0 0 / 28%);
+	}
+
+	.contact-visual::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 6%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 6%) 1px, transparent 1px);
+		background-size: 3rem 3rem;
+		content: '';
+		pointer-events: none;
+	}
+
+	.contact-visual__label,
+	.contact-visual__note {
+		position: absolute;
+		z-index: 2;
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.62rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+	}
+
+	.contact-visual__label {
+		top: var(--space-3);
+		left: var(--space-3);
+	}
+
+	.contact-visual__note {
+		right: var(--space-3);
+		bottom: var(--space-3);
+	}
+
+	.contact-visual__line {
+		position: absolute;
+		top: 50%;
+		left: 16%;
+		width: 68%;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, rgb(123 124 255 / 84%), transparent);
+		box-shadow: 0 0 1.5rem rgb(123 124 255 / 62%);
+	}
+
+	.contact-visual__routes {
+		position: absolute;
+		inset: 25% 10% 24%;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		align-items: center;
+		gap: var(--space-2);
+	}
+
+	.contact-visual__route {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		min-width: 0;
+		aspect-ratio: 0.72;
+		padding: var(--space-2);
+		border: 1px solid rgb(245 240 232 / 20%);
+		background: rgb(9 14 26 / 82%);
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.contact-visual__route--featured {
+		border-color: rgb(123 124 255 / 72%);
+		background: linear-gradient(180deg, rgb(123 124 255 / 24%), rgb(9 14 26 / 88%));
+		box-shadow: 0 0 2.5rem rgb(123 124 255 / 20%);
+		transform: translateY(-0.8rem);
+	}
+
+	.contact-visual__route span {
+		color: var(--color-accent);
+		font-size: 0.62rem;
+		font-weight: 800;
+	}
+
+	.contact-visual__route strong {
+		overflow: hidden;
+		color: var(--color-light);
+		font-size: clamp(0.5rem, 1.25vw, 0.68rem);
+		letter-spacing: 0.06em;
+		text-overflow: clip;
+	}
+
+	.contact-visual__route small {
+		color: var(--color-text-muted);
+		font-size: 0.62rem;
+		writing-mode: vertical-rl;
+	}
+
+	.contact-section {
+		padding-block: clamp(5rem, 10vw, 8rem);
+		background:
+			linear-gradient(135deg, rgb(123 124 255 / 6%), transparent 32%),
+			rgb(23 26 34 / 28%);
+	}
+
+	.contact-layout {
+		display: grid;
+		grid-template-columns: minmax(18rem, 0.76fr) minmax(0, 1.24fr);
+		align-items: start;
+		gap: clamp(var(--space-5), 8vw, 7rem);
+	}
+
+	.contact-layout__intro {
+		position: sticky;
+		top: var(--space-4);
+	}
+
+	.contact-layout__intro :global(.section-heading) {
+		margin-bottom: var(--space-4);
+	}
+
+	.contact-topics {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.contact-topic {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		gap: var(--space-2);
+		padding-block: var(--space-3);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.contact-topic > p {
+		margin-bottom: 0;
+		color: var(--color-accent);
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+	}
+
+	.contact-topic h3 {
+		margin-bottom: var(--space-1);
+		color: var(--color-light);
+		font-size: 1rem;
+	}
+
+	.contact-topic div > p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.82rem;
+	}
+
+	.contact-layout__links {
+		margin-top: var(--space-4);
+	}
+
+	.contact-layout__links > p {
+		margin-bottom: var(--space-2);
+		color: var(--color-text-muted);
+		font-size: 0.72rem;
+		font-weight: 700;
+	}
+
+	.contact-layout__links > div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-3);
+	}
+
+	.contact-layout__links a {
+		color: var(--color-light);
+		font-size: 0.78rem;
+		font-weight: 700;
+	}
+
+	@media (max-width: 60rem) {
+		.contact-hero__grid,
+		.contact-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.contact-visual {
+			width: min(100%, 28rem);
+			justify-self: center;
+		}
+
+		.contact-layout__intro {
+			position: static;
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.contact-hero {
+			padding-block: var(--space-5);
+		}
+
+		.contact-hero__grid {
+			gap: var(--space-5);
+		}
+
+		.contact-hero h1 {
+			font-size: clamp(2.15rem, 10.5vw, 2.8rem);
+		}
+
+		.contact-hero__demo {
+			border-radius: var(--radius-base);
+		}
+
+		.contact-visual {
+			width: 100%;
+		}
+	}
+</style>

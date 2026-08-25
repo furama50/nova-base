@@ -1,0 +1,583 @@
+<form id="contact-form" class="contact-form" action="#contact-form" aria-labelledby="contact-form-title">
+	<div class="demo-notice" role="note" aria-labelledby="demo-notice-title">
+		<p class="demo-notice__label" aria-hidden="true">DEMO / NO DATA SENT</p>
+		<div>
+			<h3 id="demo-notice-title">入力内容は送信・保存されません</h3>
+			<p>
+				このフォームは操作確認用です。実在する氏名、メールアドレス、電話番号は入力せず、テスト用の内容をご使用ください。
+			</p>
+		</div>
+	</div>
+
+	<noscript>
+		<p class="noscript-notice">
+			JavaScriptが無効な場合は、ブラウザ標準の入力チェックのみ利用できます。このデモでは、入力内容は送信・保存されません。
+		</p>
+	</noscript>
+
+	<p class="contact-form__required-note"><span>必須</span>の項目は入力が必要です。</p>
+
+	<div class="form-field">
+		<label for="inquiry-type">
+			<span>お問い合わせ種別</span>
+			<span class="field-status field-status--required">必須</span>
+		</label>
+		<select
+			id="inquiry-type"
+			required
+			aria-describedby="inquiry-type-error"
+			aria-invalid="false"
+			data-validate
+			data-error-required="お問い合わせ種別を選択してください。"
+		>
+			<option value="">選択してください</option>
+			<option value="visit">見学について</option>
+			<option value="individual">個人利用について</option>
+			<option value="team">法人・チーム利用について</option>
+			<option value="other">その他</option>
+		</select>
+		<p id="inquiry-type-error" class="field-error" hidden></p>
+	</div>
+
+	<div class="form-row">
+		<div class="form-field">
+			<label for="contact-name">
+				<span>名前</span>
+				<span class="field-status field-status--required">必須</span>
+			</label>
+			<input
+				id="contact-name"
+				type="text"
+				autocomplete="name"
+				maxlength="100"
+				required
+				aria-describedby="contact-name-hint contact-name-error"
+				aria-invalid="false"
+				data-validate
+				data-error-required="名前を入力してください。"
+			/>
+			<p id="contact-name-hint" class="field-hint">テスト用の名前で構いません。</p>
+			<p id="contact-name-error" class="field-error" hidden></p>
+		</div>
+
+		<div class="form-field">
+			<label for="contact-email">
+				<span>メールアドレス</span>
+				<span class="field-status field-status--required">必須</span>
+			</label>
+			<input
+				id="contact-email"
+				type="email"
+				inputmode="email"
+				autocomplete="email"
+				maxlength="254"
+				required
+				aria-describedby="contact-email-hint contact-email-error"
+				aria-invalid="false"
+				data-validate
+				data-error-required="メールアドレスを入力してください。"
+				data-error-format="メールアドレスを正しい形式で入力してください。"
+			/>
+			<p id="contact-email-hint" class="field-hint">例：demo@example.com</p>
+			<p id="contact-email-error" class="field-error" hidden></p>
+		</div>
+	</div>
+
+	<div class="form-field">
+		<label for="contact-phone">
+			<span>電話番号</span>
+			<span class="field-status">任意</span>
+		</label>
+		<input
+			id="contact-phone"
+			type="tel"
+			inputmode="tel"
+			autocomplete="tel"
+			maxlength="30"
+			aria-describedby="contact-phone-hint"
+		/>
+		<p id="contact-phone-hint" class="field-hint">入力しなくても送信確認を試せます。</p>
+	</div>
+
+	<div class="form-field">
+		<label for="contact-message">
+			<span>お問い合わせ内容</span>
+			<span class="field-status field-status--required">必須</span>
+		</label>
+		<textarea
+			id="contact-message"
+			rows="7"
+			maxlength="1000"
+			required
+			aria-describedby="contact-message-hint contact-message-error"
+			aria-invalid="false"
+			data-validate
+			data-error-required="お問い合わせ内容を入力してください。"
+		></textarea>
+		<p id="contact-message-hint" class="field-hint">見学希望や利用人数など、相談したい内容をご記入ください。</p>
+		<p id="contact-message-error" class="field-error" hidden></p>
+	</div>
+
+	<div class="form-field form-field--consent">
+		<label class="consent-check" for="privacy-consent">
+			<input
+				id="privacy-consent"
+				type="checkbox"
+				required
+				aria-describedby="privacy-consent-hint privacy-consent-error"
+				aria-invalid="false"
+				data-validate
+				data-error-required="プライバシーに関する確認に同意してください。"
+			/>
+			<span>
+				<span class="consent-check__title">
+					プライバシーに関する確認に同意します
+					<span class="field-status field-status--required">必須</span>
+				</span>
+				<span id="privacy-consent-hint" class="consent-check__description">
+					このフォームがデモであり、入力内容が外部へ送信・保存されないことを確認しました。
+				</span>
+			</span>
+		</label>
+		<p id="privacy-consent-error" class="field-error" hidden></p>
+	</div>
+
+	<div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+	<div class="contact-form__submit">
+		<button type="submit">
+			<span>入力内容を確認する</span>
+			<span aria-hidden="true">→</span>
+		</button>
+		<p>ボタンを押しても、ページ遷移や外部通信は行いません。</p>
+	</div>
+</form>
+
+<script>
+	type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+	const form = document.querySelector<HTMLFormElement>('#contact-form');
+
+	if (form) {
+		form.noValidate = true;
+
+		const controls = Array.from(form.querySelectorAll<FormControl>('[data-validate]'));
+		const status = form.querySelector<HTMLElement>('#form-status');
+
+		const getErrorElement = (control: FormControl) =>
+			form.querySelector<HTMLElement>(`#${control.id}-error`);
+
+		const getValidationMessage = (control: FormControl) => {
+			if (control.validity.valueMissing) {
+				return control.dataset.errorRequired ?? 'この項目を入力してください。';
+			}
+
+			if (control.validity.typeMismatch) {
+				return control.dataset.errorFormat ?? '入力形式を確認してください。';
+			}
+
+			return '';
+		};
+
+		const validateControl = (control: FormControl) => {
+			const message = getValidationMessage(control);
+			const errorElement = getErrorElement(control);
+			const field = control.closest<HTMLElement>('.form-field');
+			const isValid = message === '';
+
+			control.setAttribute('aria-invalid', String(!isValid));
+			field?.classList.toggle('is-invalid', !isValid);
+
+			if (errorElement) {
+				errorElement.textContent = message;
+				errorElement.hidden = isValid;
+			}
+
+			return isValid;
+		};
+
+		const hideStatus = () => {
+			if (!status) return;
+
+			status.hidden = true;
+			status.textContent = '';
+			status.removeAttribute('data-state');
+		};
+
+		const showStatus = (state: 'error' | 'success', message: string) => {
+			if (!status) return;
+
+			status.dataset.state = state;
+			status.textContent = message;
+			status.hidden = false;
+		};
+
+		controls.forEach((control) => {
+			const eventName =
+				control instanceof HTMLSelectElement ||
+				(control instanceof HTMLInputElement && control.type === 'checkbox')
+					? 'change'
+					: 'input';
+
+			control.addEventListener(eventName, () => {
+				if (control.getAttribute('aria-invalid') === 'true') {
+					validateControl(control);
+				}
+
+				if (status?.dataset.state === 'success') {
+					hideStatus();
+				}
+			});
+		});
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+
+			let firstInvalidControl: FormControl | undefined;
+
+			controls.forEach((control) => {
+				if (!validateControl(control) && !firstInvalidControl) {
+					firstInvalidControl = control;
+				}
+			});
+
+			if (firstInvalidControl) {
+				showStatus('error', '入力内容を確認してください。最初に修正が必要な項目へ移動しました。');
+				firstInvalidControl.focus();
+				return;
+			}
+
+			showStatus('success', '入力内容を確認しました。このデモでは実際には送信されません。');
+			status?.focus();
+		});
+	}
+</script>
+
+<style>
+	.contact-form {
+		min-width: 0;
+		padding: clamp(var(--space-3), 4vw, var(--space-5));
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background:
+			linear-gradient(145deg, rgb(245 240 232 / 5%), transparent 38%),
+			rgb(23 26 34 / 78%);
+		box-shadow: 0 2rem 6rem rgb(0 0 0 / 20%);
+	}
+
+	.demo-notice {
+		display: grid;
+		grid-template-columns: 8rem minmax(0, 1fr);
+		gap: var(--space-3);
+		margin-bottom: var(--space-4);
+		padding: var(--space-3);
+		border: 1px solid rgb(123 124 255 / 46%);
+		border-radius: var(--radius-base);
+		background: rgb(123 124 255 / 9%);
+	}
+
+	.demo-notice__label {
+		margin-bottom: 0;
+		color: var(--color-accent);
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+	}
+
+	.demo-notice h3 {
+		margin-bottom: var(--space-1);
+		color: var(--color-light);
+		font-size: 1rem;
+	}
+
+	.demo-notice div > p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.86rem;
+	}
+
+	.noscript-notice {
+		margin: 0 0 var(--space-4);
+		padding: var(--space-2) var(--space-3);
+		border-left: 0.2rem solid var(--color-accent);
+		background: rgb(123 124 255 / 7%);
+		color: var(--color-text-muted);
+		font-size: 0.8rem;
+	}
+
+	.contact-form__required-note {
+		margin-bottom: var(--space-4);
+		color: var(--color-text-muted);
+		font-size: 0.78rem;
+	}
+
+	.contact-form__required-note span {
+		color: var(--color-light);
+		font-weight: 800;
+	}
+
+	.form-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.form-field {
+		min-width: 0;
+		margin-bottom: var(--space-4);
+	}
+
+	.form-field > label:not(.consent-check) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-bottom: var(--space-1);
+		color: var(--color-light);
+		font-size: 0.86rem;
+		font-weight: 700;
+	}
+
+	.field-status {
+		flex: none;
+		color: var(--color-text-muted);
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		white-space: nowrap;
+	}
+
+	.field-status--required {
+		color: #bfc0ff;
+	}
+
+	.form-field input:not([type='checkbox']),
+	.form-field select,
+	.form-field textarea {
+		width: 100%;
+		border: 1px solid rgb(245 240 232 / 24%);
+		border-radius: calc(var(--radius-base) * 0.72);
+		background: rgb(9 14 26 / 72%);
+		color: var(--color-light);
+		font: inherit;
+		transition:
+			border-color 160ms ease,
+			background-color 160ms ease;
+	}
+
+	.form-field input:not([type='checkbox']),
+	.form-field select {
+		min-height: 3.25rem;
+		padding: 0.75rem var(--space-2);
+	}
+
+	.form-field textarea {
+		min-height: 11rem;
+		padding: var(--space-2);
+		line-height: 1.7;
+		resize: vertical;
+	}
+
+	.form-field input:not([type='checkbox']):hover,
+	.form-field select:hover,
+	.form-field textarea:hover {
+		border-color: rgb(245 240 232 / 40%);
+	}
+
+	.form-field input:not([type='checkbox']):focus-visible,
+	.form-field select:focus-visible,
+	.form-field textarea:focus-visible {
+		border-color: var(--color-accent);
+		background: rgb(9 14 26 / 94%);
+	}
+
+	.form-field.is-invalid input:not([type='checkbox']),
+	.form-field.is-invalid select,
+	.form-field.is-invalid textarea,
+	.form-field.is-invalid .consent-check {
+		border-color: #ff9d9d;
+	}
+
+	.field-hint,
+	.field-error {
+		margin: var(--space-1) 0 0;
+		font-size: 0.74rem;
+	}
+
+	.field-hint {
+		color: var(--color-text-muted);
+	}
+
+	.field-error {
+		position: relative;
+		padding-left: var(--space-3);
+		color: #ffc2c2;
+		font-weight: 700;
+	}
+
+	.field-error::before {
+		position: absolute;
+		left: 0;
+		content: '!';
+	}
+
+	.field-error[hidden],
+	.form-status[hidden] {
+		display: none;
+	}
+
+	.form-field--consent {
+		margin-top: var(--space-1);
+	}
+
+	.consent-check {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-2);
+		padding: var(--space-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background: rgb(245 240 232 / 3%);
+		cursor: pointer;
+	}
+
+	.consent-check input {
+		width: 1.2rem;
+		height: 1.2rem;
+		margin: 0.2rem 0 0;
+		accent-color: var(--color-accent);
+	}
+
+	.consent-check__title {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-bottom: var(--space-1);
+		color: var(--color-light);
+		font-size: 0.86rem;
+		font-weight: 700;
+	}
+
+	.consent-check__description {
+		display: block;
+		color: var(--color-text-muted);
+		font-size: 0.76rem;
+	}
+
+	.form-status {
+		position: relative;
+		margin-bottom: var(--space-3);
+		padding: var(--space-3) var(--space-3) var(--space-3) 3.25rem;
+		border: 1px solid;
+		border-radius: var(--radius-base);
+		font-size: 0.86rem;
+		font-weight: 700;
+	}
+
+	.form-status::before {
+		position: absolute;
+		top: var(--space-3);
+		left: var(--space-3);
+		font-size: 1rem;
+		line-height: 1.35;
+	}
+
+	.form-status[data-state='error'] {
+		border-color: rgb(255 157 157 / 58%);
+		background: rgb(255 157 157 / 8%);
+		color: #ffd0d0;
+	}
+
+	.form-status[data-state='error']::before {
+		content: '!';
+	}
+
+	.form-status[data-state='success'] {
+		border-color: rgb(123 124 255 / 64%);
+		background: rgb(123 124 255 / 12%);
+		color: var(--color-light);
+	}
+
+	.form-status[data-state='success']::before {
+		content: '✓';
+	}
+
+	.contact-form__submit {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.contact-form__submit button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		gap: var(--space-2);
+		min-height: 3.5rem;
+		padding: 0.8rem 1.4rem;
+		border: 1px solid transparent;
+		border-radius: var(--radius-base);
+		background: var(--color-accent);
+		color: #fff;
+		font: inherit;
+		font-size: 0.84rem;
+		font-weight: 800;
+		letter-spacing: 0.04em;
+		cursor: pointer;
+		transition: background-color 160ms ease;
+	}
+
+	.contact-form__submit button:hover {
+		background: #9293ff;
+	}
+
+	.contact-form__submit p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.74rem;
+	}
+
+	@media (max-width: 44rem) {
+		.form-row {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+
+		.demo-notice {
+			grid-template-columns: 1fr;
+			gap: var(--space-2);
+		}
+
+		.contact-form__submit {
+			align-items: stretch;
+			flex-direction: column;
+		}
+
+		.contact-form__submit button {
+			width: 100%;
+		}
+	}
+
+	@media (max-width: 30rem) {
+		.contact-form {
+			padding: var(--space-3);
+		}
+
+		.consent-check__title {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.form-field input:not([type='checkbox']),
+		.form-field select,
+		.form-field textarea,
+		.contact-form__submit button {
+			transition: none;
+		}
+	}
+</style>
