@@ -5,6 +5,7 @@ import ContactCTA from '../components/ContactCTA.astro';
 import PricingCard from '../components/PricingCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SpaceCard from '../components/SpaceCard.astro';
+import { pricingPlans as plans } from '../data/pricing';
 
 const features = [
 	{
@@ -59,30 +60,6 @@ const spaces: Space[] = [
 	},
 ];
 
-const plans = [
-	{
-		name: 'DROP-IN',
-		price: '¥1,500',
-		unit: '／日',
-		description: '必要な日だけ、気軽にNOVA BASEを利用したい方へ。',
-		features: ['営業時間内の利用', '共用設備の利用', 'フリードリンク'],
-	},
-	{
-		name: 'MONTHLY',
-		price: '¥22,000',
-		unit: '／月',
-		description: '日常の仕事場として、集中できる拠点を持ちたい方へ。',
-		features: ['月内いつでも利用', '会議室の優待', '住所利用オプション'],
-		featured: true,
-	},
-	{
-		name: 'TEAM',
-		price: '¥55,000〜',
-		unit: '／月',
-		description: '少人数チームで、柔軟なワークスペースを共有したい方へ。',
-		features: ['3名から利用可能', '会議室利用枠', '法人向けサポート'],
-	},
-];
 ---
 
 <BaseLayout

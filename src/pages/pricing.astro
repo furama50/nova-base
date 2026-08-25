@@ -1,0 +1,717 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import PricingPlanDetail from '../components/PricingPlanDetail.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { pricingPlans } from '../data/pricing';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const selectionGuides = [
+	{
+		number: '01',
+		frequency: '月に1〜4回',
+		title: '必要な日だけ使う',
+		description: '外出の合間や、自宅以外で集中したい日だけ利用できます。',
+		plan: 'DROP-IN',
+	},
+	{
+		number: '02',
+		frequency: '週2日以上',
+		title: '日常の拠点にする',
+		description: '継続して使える仕事場を持ち、働く環境を安定させたい方に向いています。',
+		plan: 'MONTHLY',
+	},
+	{
+		number: '03',
+		frequency: '3名以上',
+		title: 'チームで共有する',
+		description: '人数やプロジェクトに合わせて、柔軟な仕事場をチームで利用できます。',
+		plan: 'TEAM',
+	},
+];
+
+const comparisonRows = [
+	{
+		label: '料金',
+		values: pricingPlans.map((plan) => `${plan.price}${plan.unit}`),
+	},
+	{
+		label: '利用単位',
+		values: pricingPlans.map((plan) => plan.useStyle),
+	},
+	{
+		label: '利用できる時間',
+		values: pricingPlans.map((plan) => plan.availability),
+	},
+	{
+		label: '会議室',
+		values: pricingPlans.map((plan) => plan.meetingRoom),
+	},
+	{
+		label: '向いている方',
+		values: pricingPlans.map((plan) => plan.bestFor),
+	},
+];
+
+const protectedComparisonPhrases = [
+	'月額・個人利用',
+	'週2日以上',
+	'小規模チーム',
+	'少人数チーム',
+	'営業時間内',
+	'個人利用',
+];
+const splitProtectedComparisonPhrases = (text: string) =>
+	text.split(new RegExp(`(${protectedComparisonPhrases.join('|')})`));
+const isProtectedComparisonPhrase = (text: string) => protectedComparisonPhrases.includes(text);
+
+const commonNotes = [
+	{
+		title: '表示料金について',
+		description: '表示料金は税込です。TEAMは3名利用時の目安で、人数や追加オプションによって変わります。',
+	},
+	{
+		title: '会議室について',
+		description: '会議室は予約制です。プランに含まれる優待や利用枠を超えた分は、追加料金がかかります。',
+	},
+	{
+		title: 'オプションについて',
+		description: '住所利用やロッカーなど、一部のサービスは別途申し込みが必要です。',
+	},
+	{
+		title: '申し込みについて',
+		description: 'このサイトでは決済や契約は行いません。利用開始前に、見学または問い合わせで詳細をご確認ください。',
+	},
+];
+---
+
+<BaseLayout
+	title="PRICING | NOVA BASEの料金プラン"
+	description="NOVA BASEのDROP-IN、MONTHLY、TEAMプランをご紹介します。利用頻度や人数に合う料金プランを比較できます。"
+>
+	<section class="pricing-hero" aria-labelledby="pricing-hero-title">
+		<div class="container pricing-hero__grid">
+			<div class="pricing-hero__content">
+				<p class="pricing-hero__eyebrow">PRICING / CHOOSE YOUR PLAN</p>
+				<h1 id="pricing-hero-title">
+					<span>働き方に合う、</span>
+					<span class="pricing-hero__accent">料金プランを。</span>
+				</h1>
+				<p class="pricing-hero__lead">
+					一日だけの利用から、個人の仕事場、チームの拠点まで。利用する頻度と人数から、無理のないプランを選べます。
+				</p>
+			</div>
+
+			<div class="plan-visual" aria-hidden="true">
+				<p class="plan-visual__label">PLAN MATRIX / 01–03</p>
+				<div class="plan-visual__bars">
+					<div class="plan-visual__bar">
+						<span>01</span>
+						<strong>DAY</strong>
+					</div>
+					<div class="plan-visual__bar plan-visual__bar--featured">
+						<span>02</span>
+						<strong>MONTH</strong>
+					</div>
+					<div class="plan-visual__bar">
+						<span>03</span>
+						<strong>TEAM</strong>
+					</div>
+				</div>
+				<p class="plan-visual__note">FLEXIBLE / SIMPLE / CLEAR</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="pricing-section" aria-labelledby="guide-title">
+		<div class="container">
+			<SectionHeading
+				id="guide-title"
+				eyebrow="HOW TO CHOOSE"
+				title={['まずは、', '利用頻度から。']}
+				description="迷ったときは、どのくらいの頻度で、何人で使うかを基準にすると選びやすくなります。"
+			/>
+
+			<div class="guide-grid">
+				{
+					selectionGuides.map(({ number, frequency, title, description, plan }) => (
+						<article class="guide-card">
+							<div class="guide-card__meta">
+								<span aria-hidden="true">{number}</span>
+								<span>{frequency}</span>
+							</div>
+							<h3>{title}</h3>
+							<p>{description}</p>
+							<p class="guide-card__plan">{plan}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="pricing-section pricing-section--surface" aria-labelledby="plans-title">
+		<div class="container">
+			<SectionHeading
+				id="plans-title"
+				eyebrow="PLANS"
+				title={['3つのプランを、', '詳しく見る。']}
+				description="各プランの料金、向いている方、利用方法、含まれるサービスを順にご紹介します。"
+			/>
+
+			<div class="plan-grid">
+				{pricingPlans.map((plan) => <PricingPlanDetail plan={plan} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="pricing-section" aria-labelledby="comparison-title">
+		<div class="container">
+			<SectionHeading
+				id="comparison-title"
+				eyebrow="PLAN COMPARISON"
+				title={['項目ごとに、', '違いを比べる。']}
+				description="料金、利用単位、利用できる時間、会議室の違いを横断して確認できます。MONTHLYは、継続して利用する個人の方に向いています。"
+			/>
+
+			<div class="comparison-table-wrap">
+				<table class="comparison-table" aria-labelledby="comparison-title">
+					<thead>
+						<tr>
+							<th scope="col">比較項目</th>
+							{
+								pricingPlans.map((plan) => (
+									<th scope="col" class:list={{ 'is-featured': plan.featured }}>
+										{plan.name}
+										{plan.featured && <span>おすすめ</span>}
+									</th>
+								))
+							}
+						</tr>
+					</thead>
+					<tbody>
+						{
+							comparisonRows.map((row) => (
+								<tr>
+									<th scope="row">{row.label}</th>
+									{row.values.map((value, index) => (
+										<td data-plan={pricingPlans[index].name}>
+											{splitProtectedComparisonPhrases(value).map((part) =>
+												isProtectedComparisonPhrase(part) ? (
+													<span class="comparison-table__phrase">{part}</span>
+												) : (
+													part
+												),
+											)}
+										</td>
+									))}
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section class="pricing-section pricing-section--notes" aria-labelledby="notes-title">
+		<div class="container notes-layout">
+			<div class="notes-layout__intro">
+				<SectionHeading
+					id="notes-title"
+					eyebrow="BEFORE YOU JOIN"
+					title={['申し込み前に、', '確認したいこと。']}
+					description="料金やサービスについて、事前に確認していただきたい基本事項です。"
+				/>
+			</div>
+
+			<div class="notes-list">
+				{
+					commonNotes.map(({ title, description }, index) => (
+						<article class="note-item">
+							<p class="note-item__number" aria-hidden="true">
+								{String(index + 1).padStart(2, '0')}
+							</p>
+							<div>
+								<h3>{title}</h3>
+								<p>{description}</p>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<ContactCTA />
+</BaseLayout>
+
+<style>
+	.pricing-hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(4.5rem, 10vw, 8rem);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.pricing-hero::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 3%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 3%) 1px, transparent 1px);
+		background-size: 4rem 4rem;
+		content: '';
+		mask-image: linear-gradient(to bottom, rgb(0 0 0 / 72%), transparent 92%);
+		pointer-events: none;
+	}
+
+	.pricing-hero__grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(var(--space-5), 8vw, 7rem);
+	}
+
+	.pricing-hero__content {
+		max-width: 45rem;
+	}
+
+	.pricing-hero__eyebrow {
+		margin-bottom: var(--space-3);
+		color: var(--color-accent);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.2em;
+	}
+
+	.pricing-hero h1 {
+		margin-bottom: var(--space-4);
+		color: var(--color-light);
+		font-size: clamp(3.25rem, 7.25vw, 6.4rem);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+	}
+
+	.pricing-hero h1 span {
+		display: block;
+		width: fit-content;
+		white-space: nowrap;
+	}
+
+	.pricing-hero__accent {
+		color: transparent;
+		background: linear-gradient(100deg, var(--color-light) 8%, #a9aaff 88%);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
+
+	.pricing-hero__lead {
+		max-width: 42rem;
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: clamp(1rem, 2vw, 1.14rem);
+	}
+
+	.plan-visual {
+		position: relative;
+		width: min(100%, 29rem);
+		aspect-ratio: 1;
+		justify-self: end;
+		overflow: hidden;
+		padding: var(--space-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background:
+			radial-gradient(circle at 55% 42%, rgb(123 124 255 / 22%), transparent 38%),
+			linear-gradient(145deg, rgb(245 240 232 / 7%), transparent 52%),
+			#101624;
+		box-shadow: 0 2rem 6rem rgb(0 0 0 / 28%);
+	}
+
+	.plan-visual::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 6%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 6%) 1px, transparent 1px);
+		background-size: 3rem 3rem;
+		content: '';
+		pointer-events: none;
+	}
+
+	.plan-visual__label,
+	.plan-visual__note {
+		position: absolute;
+		z-index: 2;
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.62rem;
+		font-weight: 800;
+		letter-spacing: 0.15em;
+	}
+
+	.plan-visual__label {
+		top: var(--space-3);
+		left: var(--space-3);
+	}
+
+	.plan-visual__note {
+		right: var(--space-3);
+		bottom: var(--space-3);
+	}
+
+	.plan-visual__bars {
+		position: absolute;
+		inset: 20% 13% 18%;
+		display: flex;
+		align-items: flex-end;
+		gap: var(--space-2);
+	}
+
+	.plan-visual__bar {
+		display: flex;
+		flex: 1;
+		min-width: 0;
+		padding: var(--space-2);
+		border: 1px solid rgb(245 240 232 / 18%);
+		background: linear-gradient(180deg, rgb(245 240 232 / 8%), rgb(9 14 26 / 68%));
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.plan-visual__bar:nth-child(1) {
+		height: 48%;
+	}
+
+	.plan-visual__bar:nth-child(2) {
+		height: 88%;
+	}
+
+	.plan-visual__bar:nth-child(3) {
+		height: 68%;
+	}
+
+	.plan-visual__bar--featured {
+		border-color: rgb(123 124 255 / 64%);
+		background: linear-gradient(180deg, rgb(123 124 255 / 30%), rgb(9 14 26 / 68%));
+		box-shadow: 0 0 3rem rgb(123 124 255 / 20%);
+	}
+
+	.plan-visual__bar span {
+		color: var(--color-accent);
+		font-size: 0.65rem;
+		font-weight: 800;
+	}
+
+	.plan-visual__bar strong {
+		color: var(--color-light);
+		font-size: clamp(0.55rem, 1.5vw, 0.72rem);
+		letter-spacing: 0.08em;
+		writing-mode: vertical-rl;
+	}
+
+	.pricing-section {
+		padding-block: clamp(5rem, 10vw, 8rem);
+	}
+
+	.pricing-section--surface,
+	.pricing-section--notes {
+		border-block: 1px solid var(--color-border);
+		background:
+			linear-gradient(135deg, rgb(123 124 255 / 6%), transparent 34%),
+			rgb(23 26 34 / 42%);
+	}
+
+	.guide-grid,
+	.plan-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.guide-card {
+		display: flex;
+		min-width: 0;
+		padding: clamp(var(--space-3), 3vw, var(--space-4));
+		border-top: 1px solid var(--color-border);
+		background: linear-gradient(180deg, rgb(245 240 232 / 3%), transparent);
+		flex-direction: column;
+	}
+
+	.guide-card__meta {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-bottom: var(--space-5);
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+	}
+
+	.guide-card__meta span {
+		white-space: nowrap;
+	}
+
+	.guide-card h3 {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: 1.3rem;
+	}
+
+	.guide-card > p:not(.guide-card__plan) {
+		margin-bottom: var(--space-3);
+		color: var(--color-text-muted);
+	}
+
+	.guide-card__plan {
+		margin: auto 0 0;
+		padding-top: var(--space-3);
+		border-top: 1px solid var(--color-border);
+		color: var(--color-light);
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+	}
+
+	.comparison-table-wrap {
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+	}
+
+	.comparison-table {
+		width: 100%;
+		border-collapse: collapse;
+		background: rgb(23 26 34 / 48%);
+	}
+
+	.comparison-table th,
+	.comparison-table td {
+		padding: var(--space-3);
+		border-right: 1px solid var(--color-border);
+		border-bottom: 1px solid var(--color-border);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.comparison-table tr > *:last-child {
+		border-right: 0;
+	}
+
+	.comparison-table tbody tr:last-child > * {
+		border-bottom: 0;
+	}
+
+	.comparison-table thead th {
+		color: var(--color-light);
+		font-size: 0.78rem;
+		letter-spacing: 0.06em;
+	}
+
+	.comparison-table thead th:first-child,
+	.comparison-table tbody th {
+		width: 10rem;
+		color: var(--color-text-muted);
+		font-size: 0.75rem;
+	}
+
+	.comparison-table thead th.is-featured {
+		background: rgb(123 124 255 / 12%);
+	}
+
+	.comparison-table thead th span {
+		display: block;
+		margin-top: 0.25rem;
+		color: var(--color-accent);
+		font-size: 0.62rem;
+		white-space: nowrap;
+	}
+
+	.comparison-table td {
+		color: var(--color-text);
+		font-size: 0.84rem;
+	}
+
+
+	.comparison-table__phrase {
+		display: inline-block;
+		white-space: nowrap;
+	}
+	.notes-layout {
+		display: grid;
+		grid-template-columns: minmax(18rem, 0.82fr) minmax(0, 1.18fr);
+		gap: clamp(var(--space-5), 9vw, 8rem);
+	}
+
+	.notes-layout__intro {
+		position: sticky;
+		top: var(--space-4);
+		align-self: start;
+	}
+
+	.notes-layout__intro :global(.section-heading) {
+		margin-bottom: 0;
+	}
+
+	.notes-list {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.note-item {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		gap: var(--space-3);
+		padding-block: var(--space-4);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.note-item__number {
+		margin-bottom: 0;
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+	}
+
+	.note-item h3 {
+		margin-bottom: var(--space-1);
+		color: var(--color-light);
+		font-size: 1.15rem;
+	}
+
+	.note-item div > p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+	}
+
+	@media (max-width: 62rem) {
+		.plan-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 58rem) {
+		.pricing-hero__grid,
+		.notes-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.plan-visual {
+			width: min(100%, 27rem);
+			justify-self: center;
+		}
+
+		.guide-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.guide-card__meta {
+			margin-bottom: var(--space-3);
+		}
+
+		.notes-layout {
+			gap: var(--space-4);
+		}
+
+		.notes-layout__intro {
+			position: static;
+		}
+	}
+
+	@media (max-width: 48rem) {
+		.comparison-table-wrap {
+			overflow: visible;
+			border: 0;
+		}
+
+		.comparison-table,
+		.comparison-table tbody,
+		.comparison-table tr,
+		.comparison-table th,
+		.comparison-table td {
+			display: block;
+			width: 100%;
+		}
+
+		.comparison-table {
+			background: transparent;
+		}
+
+		.comparison-table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.comparison-table tbody tr {
+			margin-bottom: var(--space-3);
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-base);
+			background: rgb(23 26 34 / 48%);
+			overflow: hidden;
+		}
+
+		.comparison-table tbody th,
+		.comparison-table tbody td {
+			border-right: 0;
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		.comparison-table tbody th {
+			background: rgb(123 124 255 / 10%);
+			color: var(--color-light);
+			font-size: 0.82rem;
+		}
+
+		.comparison-table tbody td {
+			display: grid;
+			grid-template-columns: 6rem minmax(0, 1fr);
+			gap: var(--space-2);
+		}
+
+		.comparison-table tbody td::before {
+			color: var(--color-accent);
+			font-size: 0.68rem;
+			font-weight: 800;
+			content: attr(data-plan);
+		}
+
+		.comparison-table tbody tr:last-child > *:not(:last-child) {
+			border-bottom: 1px solid var(--color-border);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.pricing-hero {
+			padding-block: var(--space-5);
+		}
+
+		.pricing-hero__grid {
+			gap: var(--space-5);
+		}
+
+		.pricing-hero h1 {
+			font-size: clamp(2.15rem, 10.8vw, 2.8rem);
+		}
+
+		.plan-visual {
+			width: 100%;
+		}
+
+		.comparison-table tbody td {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+
+		.note-item {
+			grid-template-columns: 2rem minmax(0, 1fr);
+			gap: var(--space-2);
+		}
+	}
+</style>
