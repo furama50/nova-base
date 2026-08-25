@@ -1,17 +1,50 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="NOVA BASE | コワーキングスペース"
+	description="NOVA BASEの共通レイアウト確認用ページです。"
+>
+	<section class="layout-preview">
+		<div class="container layout-preview__inner">
+			<p class="layout-preview__label">COWORKING SPACE</p>
+			<h1>NOVA BASE</h1>
+			<p>共通レイアウトと基本スタイルの確認用ページです。</p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.layout-preview {
+		display: grid;
+		min-height: 58vh;
+		padding-block: var(--space-5);
+		place-items: center;
+	}
+
+	.layout-preview__inner {
+		text-align: center;
+	}
+
+	.layout-preview__label {
+		margin-bottom: var(--space-2);
+		color: var(--color-accent);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+	}
+
+	.layout-preview h1 {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: clamp(2.75rem, 10vw, 6.5rem);
+		line-height: 1;
+		letter-spacing: 0.06em;
+	}
+
+	.layout-preview p:last-child {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+	}
+</style>

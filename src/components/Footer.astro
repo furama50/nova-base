@@ -1,0 +1,106 @@
+---
+const navigation = [
+	{ label: 'HOME', href: '/' },
+	{ label: 'ABOUT', href: '/about' },
+	{ label: 'SPACES', href: '/spaces' },
+	{ label: 'PRICING', href: '/pricing' },
+	{ label: 'CONTACT', href: '/contact' },
+];
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__content">
+			<div class="site-footer__about">
+				<p class="site-footer__name">NOVA BASE</p>
+				<p class="site-footer__description">
+					都市で働く人の集中とつながりを支える、未来志向のコワーキングスペースです。
+				</p>
+			</div>
+
+			<nav aria-label="フッターナビゲーション">
+				<ul class="site-footer__nav-list">
+					{
+						navigation.map(({ label, href }) => (
+							<li>
+								<a href={href}>{label}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+
+		<p class="site-footer__copyright">&copy; {currentYear} NOVA BASE.</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		padding-block: var(--space-5) var(--space-3);
+		border-top: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.site-footer__content {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: var(--space-5);
+	}
+
+	.site-footer__about {
+		max-width: 34rem;
+	}
+
+	.site-footer__name {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: 1.1rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+	}
+
+	.site-footer__description {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+	}
+
+	.site-footer__nav-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(5rem, auto));
+		gap: var(--space-1) var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.site-footer__nav-list a {
+		color: var(--color-text-muted);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-decoration: none;
+	}
+
+	.site-footer__nav-list a:hover {
+		color: var(--color-light);
+	}
+
+	.site-footer__copyright {
+		margin-top: var(--space-5);
+		margin-bottom: 0;
+		padding-top: var(--space-3);
+		border-top: 1px solid var(--color-border);
+		color: var(--color-text-muted);
+		font-size: 0.75rem;
+	}
+
+	@media (max-width: 40rem) {
+		.site-footer__content {
+			grid-template-columns: 1fr;
+			gap: var(--space-4);
+		}
+	}
+</style>
