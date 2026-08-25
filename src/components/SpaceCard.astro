@@ -1,0 +1,162 @@
+---
+interface Props {
+	name: string;
+	type: string;
+	description: string;
+	tags: string[];
+	visual: 'open' | 'focus' | 'meeting';
+}
+
+const { name, type, description, tags, visual } = Astro.props;
+---
+
+<article class="space-card">
+	<div class:list={['space-card__visual', `space-card__visual--${visual}`]} aria-hidden="true">
+		<span></span>
+	</div>
+	<div class="space-card__content">
+		<p class="space-card__type">{type}</p>
+		<h3>{name}</h3>
+		<p class="space-card__description">{description}</p>
+		<ul class="space-card__tags" aria-label={`${name}の特徴`}>
+			{tags.map((tag) => <li>{tag}</li>)}
+		</ul>
+	</div>
+</article>
+
+<style>
+	.space-card {
+		display: flex;
+		height: 100%;
+		min-width: 0;
+		flex-direction: column;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background: rgb(23 26 34 / 78%);
+	}
+
+	.space-card__visual {
+		position: relative;
+		min-height: 13rem;
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-border);
+		background-color: #111725;
+	}
+
+	.space-card__visual::before,
+	.space-card__visual::after,
+	.space-card__visual span {
+		position: absolute;
+		content: '';
+	}
+
+	.space-card__visual::before {
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 6%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 6%) 1px, transparent 1px);
+		background-size: 2rem 2rem;
+	}
+
+	.space-card__visual--open::after {
+		inset: 24% 14% 18%;
+		border: 1px solid rgb(123 124 255 / 65%);
+		background: linear-gradient(135deg, rgb(123 124 255 / 22%), rgb(245 240 232 / 4%));
+		transform: skewY(-5deg);
+	}
+
+	.space-card__visual--open span {
+		right: 12%;
+		bottom: 12%;
+		width: 38%;
+		height: 0.25rem;
+		background: var(--color-accent);
+		box-shadow: 0 0 2rem rgb(123 124 255 / 70%);
+	}
+
+	.space-card__visual--focus::after {
+		top: 14%;
+		bottom: 14%;
+		left: 50%;
+		width: 38%;
+		border: 1px solid rgb(245 240 232 / 18%);
+		background: linear-gradient(180deg, rgb(245 240 232 / 8%), rgb(123 124 255 / 20%));
+		box-shadow: -1.5rem 1.5rem 0 rgb(9 14 26 / 72%);
+		transform: translateX(-50%) perspective(20rem) rotateY(-12deg);
+	}
+
+	.space-card__visual--focus span {
+		top: 26%;
+		left: 50%;
+		width: 0.35rem;
+		height: 48%;
+		background: var(--color-accent);
+		box-shadow: 0 0 2rem rgb(123 124 255 / 80%);
+	}
+
+	.space-card__visual--meeting::after {
+		top: 50%;
+		left: 50%;
+		width: 10rem;
+		height: 6rem;
+		border: 1px solid rgb(245 240 232 / 22%);
+		border-radius: 50%;
+		background: radial-gradient(circle, rgb(123 124 255 / 26%), rgb(23 26 34 / 74%) 62%);
+		transform: translate(-50%, -50%);
+	}
+
+	.space-card__visual--meeting span {
+		top: 50%;
+		left: 50%;
+		width: 3.25rem;
+		height: 3.25rem;
+		border: 1px solid var(--color-accent);
+		border-radius: 50%;
+		box-shadow: 0 0 2.5rem rgb(123 124 255 / 55%);
+		transform: translate(-50%, -50%);
+	}
+
+	.space-card__content {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: var(--space-3);
+	}
+
+	.space-card__type {
+		margin-bottom: var(--space-1);
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+	}
+
+	.space-card h3 {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: 1.35rem;
+	}
+
+	.space-card__description {
+		margin-bottom: var(--space-3);
+		color: var(--color-text-muted);
+	}
+
+	.space-card__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1);
+		margin: auto 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.space-card__tags li {
+		padding: 0.3rem 0.6rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		color: var(--color-text-muted);
+		font-size: 0.7rem;
+	}
+</style>

@@ -1,0 +1,118 @@
+---
+import ButtonLink from './ButtonLink.astro';
+---
+
+<section class="contact-cta" aria-labelledby="contact-cta-title">
+	<div class="container">
+		<div class="contact-cta__inner">
+			<div class="contact-cta__content">
+				<p class="contact-cta__eyebrow">VISIT NOVA BASE</p>
+				<h2 id="contact-cta-title">
+					<span>まずは、この場所を</span>
+					<span>感じてください。</span>
+				</h2>
+				<p>
+					働き方や利用頻度に合わせたプランをご案内します。見学のご相談もお気軽にどうぞ。
+				</p>
+			</div>
+			<div class="contact-cta__action">
+				<ButtonLink href="/contact">見学・問い合わせへ</ButtonLink>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.contact-cta {
+		padding-block: var(--space-5);
+	}
+
+	.contact-cta__inner {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--space-5);
+		overflow: hidden;
+		padding: clamp(var(--space-4), 6vw, 5rem);
+		border: 1px solid rgb(123 124 255 / 42%);
+		border-radius: var(--radius-base);
+		background:
+			radial-gradient(circle at 88% 20%, rgb(123 124 255 / 24%), transparent 16rem),
+			linear-gradient(120deg, rgb(23 26 34 / 98%), rgb(12 18 33 / 94%));
+	}
+
+	.contact-cta__inner::after {
+		position: absolute;
+		right: -4rem;
+		bottom: -7rem;
+		width: 15rem;
+		height: 15rem;
+		border: 1px solid rgb(245 240 232 / 10%);
+		border-radius: 50%;
+		box-shadow:
+			0 0 0 2.5rem rgb(123 124 255 / 5%),
+			0 0 0 5rem rgb(123 124 255 / 3%);
+		content: '';
+		pointer-events: none;
+	}
+
+	.contact-cta__content {
+		position: relative;
+		z-index: 1;
+		max-width: 44rem;
+	}
+
+	.contact-cta__eyebrow {
+		margin-bottom: var(--space-2);
+		color: var(--color-accent);
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.2em;
+	}
+
+	.contact-cta h2 {
+		margin-bottom: var(--space-3);
+		color: var(--color-light);
+		font-size: clamp(2rem, 4.5vw, 3.5rem);
+		line-height: 1.15;
+		text-wrap: balance;
+	}
+
+	.contact-cta h2 span {
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	.contact-cta__content > p:last-child {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+	}
+
+	.contact-cta__action {
+		position: relative;
+		z-index: 1;
+	}
+
+	@media (max-width: 48rem) {
+		.contact-cta__inner {
+			grid-template-columns: 1fr;
+			gap: var(--space-4);
+			padding: var(--space-3);
+		}
+
+		.contact-cta h2 {
+			font-size: clamp(1.5rem, 7.5vw, 1.9rem);
+		}
+
+		.contact-cta h2 span {
+			display: block;
+		}
+
+		.contact-cta__action {
+			display: flex;
+			align-items: stretch;
+			flex-direction: column;
+		}
+	}
+</style>

@@ -1,0 +1,126 @@
+---
+interface Props {
+	name: string;
+	price: string;
+	unit: string;
+	description: string;
+	features: string[];
+	featured?: boolean;
+}
+
+const { name, price, unit, description, features, featured = false } = Astro.props;
+---
+
+<article class:list={['pricing-card', { 'pricing-card--featured': featured }]}>
+	{featured && <p class="pricing-card__badge">RECOMMENDED</p>}
+	<h3 class="pricing-card__name">{name}</h3>
+	<p class="pricing-card__price">
+		<strong>{price}</strong>
+		<span>{unit}</span>
+	</p>
+	<p class="pricing-card__description">{description}</p>
+	<ul>
+		{features.map((feature) => <li>{feature}</li>)}
+	</ul>
+	<a href="/pricing">料金の詳細を見る <span aria-hidden="true">→</span></a>
+</article>
+
+<style>
+	.pricing-card {
+		position: relative;
+		display: flex;
+		height: 100%;
+		min-width: 0;
+		flex-direction: column;
+		padding: clamp(var(--space-3), 3vw, var(--space-4));
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background: rgb(23 26 34 / 72%);
+	}
+
+	.pricing-card--featured {
+		border-color: rgb(123 124 255 / 68%);
+		background:
+			linear-gradient(145deg, rgb(123 124 255 / 16%), transparent 54%),
+			rgb(23 26 34 / 90%);
+		box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 18%);
+	}
+
+	.pricing-card__badge {
+		align-self: flex-start;
+		margin-bottom: var(--space-3);
+		padding: 0.3rem 0.65rem;
+		border-radius: 999px;
+		background: var(--color-accent);
+		color: #fff;
+		font-size: 0.62rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+	}
+
+	.pricing-card__name {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: 1rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+	}
+
+	.pricing-card__price {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-1);
+		margin-bottom: var(--space-3);
+		color: var(--color-light);
+	}
+
+	.pricing-card__price strong {
+		font-size: clamp(2rem, 4vw, 3rem);
+		line-height: 1;
+	}
+
+	.pricing-card__price span {
+		color: var(--color-text-muted);
+		font-size: 0.78rem;
+	}
+
+	.pricing-card__description {
+		margin-bottom: var(--space-3);
+		color: var(--color-text-muted);
+	}
+
+	.pricing-card ul {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0 0 var(--space-4);
+		padding: 0;
+		list-style: none;
+	}
+
+	.pricing-card li {
+		position: relative;
+		padding-left: var(--space-3);
+		color: var(--color-text);
+		font-size: 0.88rem;
+	}
+
+	.pricing-card li::before {
+		position: absolute;
+		top: 0.68em;
+		left: 0;
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 50%;
+		background: var(--color-accent);
+		content: '';
+	}
+
+	.pricing-card > a {
+		align-self: flex-start;
+		margin-top: auto;
+		color: var(--color-light);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+	}
+</style>
