@@ -1,0 +1,698 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const values = [
+	{
+		number: '01',
+		label: 'FOCUS',
+		title: '集中のしかたを選べること。',
+		description:
+			'静かな環境を一律に求めるのではなく、会話できる場所と深く集中できる場所を用意します。その日の仕事に合う環境を、自分で選べることを大切にしています。',
+	},
+	{
+		number: '02',
+		label: 'CONNECTION',
+		title: '無理なくつながれること。',
+		description:
+			'交流を無理に促すのではなく、一人で過ごす時間も尊重します。ラウンジで交わす短い会話から、必要なときに協働が始まるような距離感を目指します。',
+	},
+	{
+		number: '03',
+		label: 'FLEXIBILITY',
+		title: '変化に合わせられること。',
+		description:
+			'働く時間も、人数も、プロジェクトも変わっていきます。働く人が決まった型に合わせるのではなく、場所や使い方を柔軟に選べるようにします。',
+	},
+];
+
+const people = [
+	{
+		label: 'INDEPENDENT',
+		title: '自分のリズムで働く人',
+		description: '集中する時間を守りながら、周囲とのつながりや新しい視点も大切にしたい人へ。',
+	},
+	{
+		label: 'SMALL TEAM',
+		title: '柔軟に働くチーム',
+		description: '固定オフィスに縛られず、プロジェクトや人数に合う環境を柔軟に選びたいチームへ。',
+	},
+	{
+		label: 'NEW CHAPTER',
+		title: '新しい一歩を踏み出す人',
+		description: '新しい仕事や挑戦に向けて、考えを整理し、行動に移すための拠点がほしい人へ。',
+	},
+];
+
+const rhythms = [
+	{
+		label: 'DEEP FOCUS',
+		title: '一人で考えを深める',
+		description: '周囲の視線や音を気にせず、考えることに集中できる時間。',
+	},
+	{
+		label: 'OPEN EXCHANGE',
+		title: '偶然から広がる',
+		description: 'ほどよい活気の中で、新しい視点や出会いが生まれる時間。',
+	},
+	{
+		label: 'TEAM SHIFT',
+		title: '一緒に前へ進める',
+		description: '目的を共有し、会話から意思決定までをスムーズに進める時間。',
+	},
+];
+---
+
+<BaseLayout
+	title="ABOUT | NOVA BASEの考え方"
+	description="NOVA BASEが大切にする価値観と、都市で働く人のために目指す場所のあり方をご紹介します。"
+>
+	<section class="about-hero" aria-labelledby="about-hero-title">
+		<div class="container about-hero__grid">
+			<div class="about-hero__content">
+				<p class="about-hero__eyebrow">ABOUT NOVA BASE / PHILOSOPHY</p>
+				<h1 id="about-hero-title">
+					<span>働くことを、</span>
+					<span class="about-hero__accent">人間らしく。</span>
+				</h1>
+				<p class="about-hero__lead">
+					効率だけでは測れない、集中する時間、立ち止まって考える余白、誰かとの会話から生まれる新しい視点。NOVA
+					BASEは、働く人が必要な環境を自分で選べる場所として生まれました。
+				</p>
+			</div>
+
+			<div class="about-symbol" aria-hidden="true">
+				<p class="about-symbol__index">PHILOSOPHY / 001</p>
+				<div class="about-symbol__frame">
+					<span class="about-symbol__word">HUMAN</span>
+					<span class="about-symbol__line"></span>
+					<span class="about-symbol__word about-symbol__word--accent">RHYTHM</span>
+				</div>
+				<p class="about-symbol__note">FOCUS · CONNECT · EVOLVE</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="about-section" aria-labelledby="origin-title">
+		<div class="container">
+			<SectionHeading
+				id="origin-title"
+				eyebrow="OUR ORIGIN"
+				title={['場所ではなく、', '働くリズムをつくる。']}
+			/>
+
+			<div class="origin-grid">
+				<div class="origin-copy">
+					<p>
+						都市には、働くための場所が数多くあります。周囲を気にせず深く考える、誰かとの会話から発想を広げる、チームで素早く決める。仕事の目的が変われば、必要な環境も変わります。
+					</p>
+					<p>
+						NOVA BASEが設計しているのは、机の数ではなく、一日のリズムです。集中と交流、個人とチーム、静けさと活気。それらを自由に行き来できる環境が、仕事を進めやすくすると考えています。
+					</p>
+				</div>
+
+				<aside class="origin-statement" aria-label="NOVA BASEが目指すこと">
+					<p class="origin-statement__label">OUR PURPOSE</p>
+					<p class="origin-statement__text">
+						働く人を決まった型に合わせるのではなく、一人ひとりの働き方に合う場所を選べるようにする。
+					</p>
+					<p class="origin-statement__signature">NOVA BASE</p>
+				</aside>
+			</div>
+		</div>
+	</section>
+
+	<section class="about-section about-section--surface" aria-labelledby="values-title">
+		<div class="container">
+			<SectionHeading
+				id="values-title"
+				eyebrow="OUR VALUES"
+				title={['大切にしている', '三つの考え方。']}
+				description="空間やサービスを考えるときの、変わらない判断基準です。"
+			/>
+
+			<div class="values-list">
+				{
+					values.map(({ number, label, title, description }) => (
+						<article class="value-item">
+							<div class="value-item__meta" aria-hidden="true">
+								<span>{number}</span>
+								<span>{label}</span>
+							</div>
+							<div class="value-item__body">
+								<h3>{title}</h3>
+								<p>{description}</p>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="about-section" aria-labelledby="people-title">
+		<div class="container people-layout">
+			<div class="people-layout__intro">
+				<SectionHeading
+					id="people-title"
+					eyebrow="WHO IT IS FOR"
+					title={['決まった正解より、', '自分に合う働き方を。']}
+					description="肩書きや業種ではなく、自分に合う働き方をつくろうとする人のための場所です。"
+				/>
+			</div>
+
+			<div class="people-list">
+				{
+					people.map(({ label, title, description }) => (
+						<article class="person-item">
+							<p class="person-item__label">{label}</p>
+							<h3>{title}</h3>
+							<p>{description}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="about-section about-section--difference" aria-labelledby="difference-title">
+		<div class="container">
+			<SectionHeading
+				id="difference-title"
+				eyebrow="THE NOVA BASE DIFFERENCE"
+				title={['違いは、', '選べる距離感。']}
+				description="静かなオフィスか、交流のためのコミュニティか。そのどちらかに決めるのではなく、必要な関わり方をその都度選べることがNOVA BASEらしさです。"
+			/>
+
+			<div class="rhythm-panel">
+				<div class="rhythm-panel__line" aria-hidden="true"></div>
+				{
+					rhythms.map(({ label, title, description }, index) => (
+						<article class="rhythm-item">
+							<span class="rhythm-item__point" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+							<p class="rhythm-item__label">{label}</p>
+							<h3>{title}</h3>
+							<p>{description}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="outlook" aria-labelledby="outlook-title">
+		<div class="container outlook__inner">
+			<p class="outlook__eyebrow">OUR OUTLOOK</p>
+			<h2 id="outlook-title">
+				<span>未来の働き方を、</span>
+				<span>もっとしなやかに。</span>
+			</h2>
+			<p>
+				働き方の変化に合わせて、場所も更新し続ける必要があります。利用する人の声を取り入れながら、NOVA
+				BASEもより使いやすい場所へと改善を重ねていきます。
+			</p>
+		</div>
+	</section>
+
+	<ContactCTA />
+</BaseLayout>
+
+<style>
+	.about-hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(4.5rem, 10vw, 8rem);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.about-hero::before {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 3%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 3%) 1px, transparent 1px);
+		background-size: 4rem 4rem;
+		content: '';
+		mask-image: linear-gradient(to bottom, rgb(0 0 0 / 72%), transparent 92%);
+		pointer-events: none;
+	}
+
+	.about-hero__grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1.12fr) minmax(18rem, 0.88fr);
+		align-items: center;
+		gap: clamp(var(--space-5), 9vw, 8rem);
+	}
+
+	.about-hero__content {
+		max-width: 45rem;
+	}
+
+	.about-hero__eyebrow,
+	.outlook__eyebrow {
+		margin-bottom: var(--space-3);
+		color: var(--color-accent);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.2em;
+	}
+
+	.about-hero h1 {
+		margin-bottom: var(--space-4);
+		color: var(--color-light);
+		font-size: clamp(3.25rem, 7.5vw, 6.6rem);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+	}
+
+	.about-hero h1 span,
+	.outlook h2 span {
+		display: block;
+		width: fit-content;
+		white-space: nowrap;
+	}
+
+	.about-hero__accent {
+		color: transparent;
+		background: linear-gradient(100deg, var(--color-light) 8%, #a9aaff 88%);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
+
+	.about-hero__lead {
+		max-width: 42rem;
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: clamp(1rem, 2vw, 1.14rem);
+	}
+
+	.about-symbol {
+		position: relative;
+		width: min(100%, 27rem);
+		aspect-ratio: 0.9;
+		justify-self: end;
+		overflow: hidden;
+		padding: var(--space-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background:
+			radial-gradient(circle at 60% 42%, rgb(123 124 255 / 24%), transparent 42%),
+			linear-gradient(145deg, rgb(245 240 232 / 7%), transparent 52%),
+			#101624;
+		box-shadow: 0 2rem 6rem rgb(0 0 0 / 28%);
+	}
+
+	.about-symbol::before,
+	.about-symbol::after {
+		position: absolute;
+		content: '';
+		pointer-events: none;
+	}
+
+	.about-symbol::before {
+		inset: 0;
+		background-image:
+			linear-gradient(rgb(245 240 232 / 6%) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(245 240 232 / 6%) 1px, transparent 1px);
+		background-size: 3rem 3rem;
+	}
+
+	.about-symbol::after {
+		right: -5rem;
+		bottom: -5rem;
+		width: 14rem;
+		aspect-ratio: 1;
+		border: 1px solid rgb(123 124 255 / 34%);
+		border-radius: 50%;
+		box-shadow:
+			0 0 0 2.5rem rgb(123 124 255 / 5%),
+			0 0 0 5rem rgb(123 124 255 / 3%);
+	}
+
+	.about-symbol__index,
+	.about-symbol__note {
+		position: absolute;
+		z-index: 1;
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.62rem;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+	}
+
+	.about-symbol__index {
+		top: var(--space-3);
+		left: var(--space-3);
+	}
+
+	.about-symbol__note {
+		right: var(--space-3);
+		bottom: var(--space-3);
+	}
+
+	.about-symbol__frame {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		display: flex;
+		width: 72%;
+		padding: var(--space-4) var(--space-3);
+		border: 1px solid rgb(245 240 232 / 24%);
+		background: rgb(9 14 26 / 55%);
+		transform: translate(-50%, -50%);
+		align-items: stretch;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.about-symbol__word {
+		color: var(--color-light);
+		font-size: clamp(1.5rem, 5vw, 2.5rem);
+		font-weight: 800;
+		letter-spacing: 0.13em;
+	}
+
+	.about-symbol__word--accent {
+		align-self: flex-end;
+		color: var(--color-accent);
+	}
+
+	.about-symbol__line {
+		height: 1px;
+		background: linear-gradient(90deg, var(--color-accent), rgb(245 240 232 / 20%));
+	}
+
+	.about-section {
+		padding-block: clamp(5rem, 10vw, 8rem);
+	}
+
+	.about-section--surface,
+	.about-section--difference {
+		border-block: 1px solid var(--color-border);
+		background:
+			linear-gradient(135deg, rgb(123 124 255 / 6%), transparent 34%),
+			rgb(23 26 34 / 42%);
+	}
+
+	.origin-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.12fr) minmax(18rem, 0.88fr);
+		gap: clamp(var(--space-4), 8vw, 7rem);
+	}
+
+	.origin-copy {
+		max-width: 43rem;
+		color: var(--color-text-muted);
+		font-size: clamp(1rem, 1.6vw, 1.1rem);
+	}
+
+	.origin-copy p:last-child {
+		margin-bottom: 0;
+	}
+
+	.origin-statement {
+		align-self: start;
+		padding: clamp(var(--space-3), 4vw, var(--space-4));
+		border-top: 1px solid rgb(123 124 255 / 62%);
+		background: linear-gradient(180deg, rgb(123 124 255 / 8%), transparent);
+	}
+
+	.origin-statement__label {
+		margin-bottom: var(--space-5);
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+	}
+
+	.origin-statement__text {
+		margin-bottom: var(--space-4);
+		color: var(--color-light);
+		font-size: clamp(1.35rem, 3vw, 2rem);
+		font-weight: 700;
+		line-height: 1.55;
+	}
+
+	.origin-statement__signature {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+	}
+
+	.values-list {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.value-item {
+		display: grid;
+		grid-template-columns: minmax(9rem, 0.45fr) minmax(0, 1.55fr);
+		gap: var(--space-4);
+		padding-block: clamp(var(--space-4), 6vw, var(--space-5));
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.value-item__meta {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-2);
+		padding-top: 0.25rem;
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.15em;
+	}
+
+	.value-item__body {
+		display: grid;
+		grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 1.25fr);
+		gap: clamp(var(--space-3), 5vw, var(--space-5));
+	}
+
+	.value-item h3 {
+		margin-bottom: 0;
+		color: var(--color-light);
+		font-size: clamp(1.35rem, 3vw, 2rem);
+		line-height: 1.45;
+	}
+
+	.value-item__body p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+	}
+
+	.people-layout {
+		display: grid;
+		grid-template-columns: minmax(17rem, 0.82fr) minmax(0, 1.18fr);
+		gap: clamp(var(--space-5), 9vw, 8rem);
+	}
+
+	.people-layout__intro {
+		position: sticky;
+		top: var(--space-4);
+		align-self: start;
+	}
+
+	.people-layout__intro :global(.section-heading) {
+		margin-bottom: 0;
+	}
+
+	.people-list {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.person-item {
+		padding-block: var(--space-4);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.person-item__label,
+	.rhythm-item__label {
+		margin-bottom: var(--space-2);
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+	}
+
+	.person-item h3,
+	.rhythm-item h3 {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+	}
+
+	.person-item > p:last-child,
+	.rhythm-item > p:last-child {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+	}
+
+	.rhythm-panel {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-3);
+		padding-top: var(--space-4);
+	}
+
+	.rhythm-panel__line {
+		position: absolute;
+		top: calc(var(--space-4) + 1.25rem);
+		left: 8%;
+		width: 84%;
+		height: 1px;
+		background: linear-gradient(90deg, rgb(123 124 255 / 18%), var(--color-accent), rgb(123 124 255 / 18%));
+	}
+
+	.rhythm-item {
+		position: relative;
+		min-width: 0;
+		padding: 4.5rem clamp(var(--space-3), 3vw, var(--space-4)) var(--space-4);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-base);
+		background: rgb(9 14 26 / 48%);
+	}
+
+	.rhythm-item__point {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		display: grid;
+		width: 2.5rem;
+		aspect-ratio: 1;
+		border: 1px solid rgb(123 124 255 / 58%);
+		border-radius: 50%;
+		background: var(--color-background);
+		color: var(--color-accent);
+		font-size: 0.68rem;
+		font-weight: 800;
+		place-items: center;
+		transform: translate(-50%, -50%);
+	}
+
+	.outlook {
+		padding-block: clamp(5rem, 11vw, 9rem);
+	}
+
+	.outlook__inner {
+		max-width: 58rem;
+	}
+
+	.outlook h2 {
+		margin-bottom: var(--space-4);
+		color: var(--color-light);
+		font-size: clamp(2.6rem, 6.5vw, 5.4rem);
+		line-height: 1.08;
+		letter-spacing: -0.025em;
+	}
+
+	.outlook h2 span:last-child {
+		color: transparent;
+		background: linear-gradient(100deg, var(--color-light) 8%, #a9aaff 88%);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
+
+	.outlook__inner > p:last-child {
+		max-width: 42rem;
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: clamp(1rem, 2vw, 1.14rem);
+	}
+
+	@media (max-width: 56rem) {
+		.about-hero__grid,
+		.origin-grid,
+		.people-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.about-symbol {
+			width: min(100%, 25rem);
+			justify-self: center;
+		}
+
+		.value-item {
+			grid-template-columns: 1fr;
+			gap: var(--space-3);
+		}
+
+		.value-item__meta {
+			justify-content: flex-start;
+		}
+
+		.value-item__meta span:last-child::before {
+			margin-inline: var(--space-2);
+			color: var(--color-border);
+			content: '/';
+		}
+
+		.people-layout {
+			gap: var(--space-4);
+		}
+
+		.people-layout__intro {
+			position: static;
+		}
+	}
+
+	@media (max-width: 44rem) {
+		.value-item__body,
+		.rhythm-panel {
+			grid-template-columns: 1fr;
+		}
+
+		.value-item__body {
+			gap: var(--space-2);
+		}
+
+		.rhythm-panel {
+			gap: var(--space-4);
+			padding-top: var(--space-3);
+		}
+
+		.rhythm-panel__line {
+			display: none;
+		}
+
+		.rhythm-item {
+			padding: var(--space-4) var(--space-3) var(--space-3);
+		}
+
+		.rhythm-item__point {
+			top: 0;
+			left: var(--space-3);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.about-hero {
+			padding-block: var(--space-5);
+		}
+
+		.about-hero__grid {
+			gap: var(--space-5);
+		}
+
+		.about-hero h1 {
+			font-size: clamp(2.15rem, 11vw, 2.8rem);
+		}
+
+		.about-symbol {
+			width: 100%;
+		}
+
+		.origin-statement__label {
+			margin-bottom: var(--space-3);
+		}
+
+		.outlook h2 {
+			font-size: clamp(2rem, 9.5vw, 2.5rem);
+		}
+	}
+</style>
