@@ -1,0 +1,492 @@
+---
+import ButtonLink from '../components/ButtonLink.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+type OperatingHours = {
+	label: string;
+	open: string;
+	close: string;
+};
+
+type FacilityInfo = {
+	address: string;
+	building: string;
+	station: string;
+	walk: string;
+	hours: OperatingHours[];
+	closed: string;
+};
+
+const facility: FacilityInfo = {
+	address: '〒000-0000 東京都未来区星見1-7-12',
+	building: 'NOVA GATE 4F',
+	station: 'NOVA LOOP線「星見ゲート駅」北口',
+	walk: '徒歩4分',
+	hours: [
+		{ label: '平日', open: '08:00', close: '22:00' },
+		{ label: '土日・祝日', open: '10:00', close: '18:00' },
+	],
+	closed: '年末年始・施設メンテナンス日',
+};
+
+const routeSteps = [
+	{
+		number: '01',
+		title: '北口を出る',
+		description: '駅の北口を出ると、正面に光庭プロムナードがあります。',
+	},
+	{
+		number: '02',
+		title: 'プロムナードを直進する',
+		description: '交差点を一つ越え、案内サインに沿って約250メートル進みます。',
+	},
+	{
+		number: '03',
+		title: 'NOVA GATEの4階へ移動する',
+		description: '右手にあるガラス張りの建物がNOVA GATEです。NOVA BASEは4階にあります。',
+	},
+];
+
+const entrySteps = [
+	'1階エントランスの案内表示で「NOVA BASE / 4F」を確認します。',
+	'エレベーターで4階へ移動します。',
+	'受付で見学または初回利用であることを伝えると、利用案内があります。',
+];
+---
+
+<BaseLayout
+	title="ACCESS | NOVA BASEへの行き方"
+	description="架空のコワーキングスペースNOVA BASEの所在地、営業時間、最寄り駅からの道順、入館方法をご案内するデモページです。"
+>
+	<section class="access-intro" aria-labelledby="access-title">
+		<div class="container access-intro__inner">
+			<p class="access-intro__eyebrow">ACCESS</p>
+			<h1 id="access-title">
+				<span>所在地と、</span>
+				<span>ご利用案内。</span>
+			</h1>
+			<p class="access-intro__lead">
+				NOVA BASEの所在地、営業時間、最寄り駅からのアクセス方法をご案内します。
+			</p>
+			<aside class="fiction-note" aria-label="架空施設に関する注意">
+				<strong>このページは架空の施設案内です。</strong>
+				<span>掲載している住所、駅名、営業時間、道順、入館方法は、ポートフォリオ・学習用の設定です。</span>
+			</aside>
+		</div>
+	</section>
+
+	<section class="access-section" aria-labelledby="information-title">
+		<div class="container information-layout">
+			<header class="section-intro">
+				<p class="section-intro__eyebrow">BASIC INFORMATION</p>
+				<h2 id="information-title">基本情報</h2>
+				<p>所在地と営業時間をまとめています。すべて架空の情報です。</p>
+			</header>
+
+			<dl class="facts-list">
+				<div>
+					<dt>所在地</dt>
+					<dd>
+						<address>
+							<span>{facility.address}</span>
+							<span>{facility.building}</span>
+						</address>
+					</dd>
+				</div>
+				<div>
+					<dt>最寄り駅</dt>
+					<dd>{facility.station}</dd>
+				</div>
+				<div>
+					<dt>徒歩目安</dt>
+					<dd>{facility.walk}</dd>
+				</div>
+				<div>
+					<dt>営業時間</dt>
+					<dd>
+						<ul class="hours-list">
+							{
+								facility.hours.map(({ label, open, close }) => (
+									<li>
+										<span>{label}</span>
+										<span>
+											<time datetime={open}>{open}</time>
+											<span aria-hidden="true">–</span>
+											<time datetime={close}>{close}</time>
+										</span>
+									</li>
+								))
+							}
+						</ul>
+					</dd>
+				</div>
+				<div>
+					<dt>休館日</dt>
+					<dd>{facility.closed}</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="access-section access-section--surface" aria-labelledby="route-title">
+		<div class="container information-layout">
+			<header class="section-intro">
+				<p class="section-intro__eyebrow">FROM THE STATION</p>
+				<h2 id="route-title">
+					<span>最寄り駅からの</span>
+					<span>アクセス</span>
+				</h2>
+				<p>{facility.station}から{facility.walk}の想定です。</p>
+			</header>
+
+			<div>
+				<ol class="route-list">
+					{
+						routeSteps.map(({ number, title, description }) => (
+							<li>
+								<span class="route-list__number" aria-hidden="true">{number}</span>
+								<div>
+									<h3>{title}</h3>
+									<p>{description}</p>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+				<p class="route-note">この道順は架空の設定です。実在する駅や道路を示すものではありません。</p>
+			</div>
+		</div>
+	</section>
+
+	<div class="guide-area">
+		<div class="container guide-grid">
+			<section class="guide-section" aria-labelledby="entry-title">
+				<p class="section-intro__eyebrow">ENTRY</p>
+				<h2 id="entry-title">入館方法</h2>
+				<ol class="entry-list">
+					{
+						entrySteps.map((step, index) => (
+							<li>
+								<span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+								<p>{step}</p>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+
+			<section class="guide-section guide-section--visit" aria-labelledby="visit-title">
+				<p class="section-intro__eyebrow">VISIT</p>
+				<h2 id="visit-title">見学について</h2>
+				<p>
+					見学は事前予約制という設定です。CONTACTページで「見学について」を選ぶと、デモフォームの入力手順を確認できます。
+				</p>
+				<p class="demo-note">
+					このサイトから実際の予約や問い合わせは送信されません。実在する個人情報を入力する必要はありません。
+				</p>
+				<ButtonLink href="/contact">CONTACTページへ</ButtonLink>
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.access-intro {
+		padding-block: clamp(3.5rem, 8vw, 6rem);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.access-intro__inner {
+		max-width: 52rem;
+	}
+
+	.access-intro__eyebrow,
+	.section-intro__eyebrow {
+		margin-bottom: var(--space-2);
+		color: var(--color-accent);
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+	}
+
+	.access-intro h1 {
+		margin-bottom: var(--space-3);
+		color: var(--color-light);
+		font-size: clamp(2.8rem, 7vw, 4.8rem);
+		line-height: 1.08;
+		letter-spacing: -0.03em;
+	}
+
+	.access-intro h1 span {
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	.access-intro__lead {
+		max-width: 40rem;
+		margin-bottom: var(--space-4);
+		color: var(--color-text-muted);
+		font-size: clamp(1rem, 2vw, 1.1rem);
+	}
+
+	.fiction-note {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-2);
+		max-width: 48rem;
+		padding: var(--space-2) var(--space-3);
+		border-left: 0.1875rem solid var(--color-accent);
+		background: rgb(123 124 255 / 8%);
+		font-size: 0.82rem;
+	}
+
+	.fiction-note strong {
+		flex: none;
+		color: var(--color-light);
+	}
+
+	.fiction-note span {
+		color: var(--color-text-muted);
+	}
+
+	.access-section {
+		padding-block: clamp(var(--space-5), 8vw, 6rem);
+	}
+
+	.access-section--surface {
+		border-block: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.information-layout {
+		display: grid;
+		grid-template-columns: minmax(12rem, 0.6fr) minmax(0, 1.4fr);
+		gap: clamp(var(--space-4), 7vw, 6rem);
+	}
+
+	.section-intro {
+		align-self: start;
+	}
+
+	.section-intro h2,
+	.guide-section h2 {
+		margin-bottom: var(--space-2);
+		color: var(--color-light);
+		font-size: clamp(1.75rem, 4vw, 2.35rem);
+		line-height: 1.2;
+	}
+
+	.section-intro h2 span {
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	.section-intro > p:last-child {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+	}
+
+	.facts-list {
+		margin: 0;
+		border-top: 1px solid rgb(245 240 232 / 30%);
+	}
+
+	.facts-list > div {
+		display: grid;
+		grid-template-columns: minmax(7rem, 0.34fr) minmax(0, 1fr);
+		gap: var(--space-3);
+		padding-block: var(--space-3);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.facts-list dt {
+		color: var(--color-text-muted);
+		font-size: 0.82rem;
+		font-weight: 700;
+	}
+
+	.facts-list dd {
+		margin: 0;
+		color: var(--color-light);
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.facts-list address {
+		font-style: normal;
+	}
+
+	.facts-list address span {
+		display: block;
+	}
+
+	.hours-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.hours-list li {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+
+	.hours-list li + li {
+		margin-top: 0.35rem;
+	}
+
+	.hours-list li > span:last-child {
+		display: flex;
+		gap: 0.35rem;
+		white-space: nowrap;
+	}
+
+	.route-list {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid rgb(245 240 232 / 30%);
+		list-style: none;
+	}
+
+	.route-list li {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		gap: var(--space-2);
+		padding-block: var(--space-3);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.route-list__number {
+		color: var(--color-accent);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+	}
+
+	.route-list h3 {
+		margin-bottom: 0.25rem;
+		color: var(--color-light);
+		font-size: 1rem;
+	}
+
+	.route-list p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+	}
+
+	.route-note {
+		margin-top: var(--space-2);
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.76rem;
+	}
+
+	.guide-area {
+		padding-block: clamp(var(--space-5), 8vw, 6rem);
+	}
+
+	.guide-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(var(--space-4), 7vw, 6rem);
+	}
+
+	.guide-section {
+		padding-top: var(--space-3);
+		border-top: 1px solid rgb(245 240 232 / 30%);
+	}
+
+	.guide-section--visit {
+		border-top-color: rgb(123 124 255 / 72%);
+	}
+
+	.entry-list {
+		margin: var(--space-3) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.entry-list li {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		gap: var(--space-2);
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.entry-list li > span {
+		color: var(--color-accent);
+		font-size: 0.72rem;
+		font-weight: 800;
+	}
+
+	.entry-list p,
+	.guide-section--visit > p {
+		margin-bottom: 0;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+	}
+
+	.guide-section--visit > p + p {
+		margin-top: var(--space-2);
+	}
+
+	.demo-note {
+		padding: var(--space-2);
+		border-left: 0.125rem solid var(--color-accent);
+		background: rgb(123 124 255 / 7%);
+	}
+
+	.guide-section--visit :global(.button-link) {
+		margin-top: var(--space-3);
+	}
+
+	@media (max-width: 52rem) {
+		.information-layout,
+		.guide-grid {
+			grid-template-columns: 1fr;
+			gap: var(--space-4);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.access-intro {
+			padding-block: var(--space-5);
+		}
+
+		.access-intro h1 {
+			font-size: clamp(2rem, 10vw, 2.6rem);
+		}
+
+		.access-intro h1 span {
+			display: block;
+		}
+
+		.fiction-note {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 0.25rem;
+			padding: var(--space-2);
+		}
+
+		.facts-list > div {
+			grid-template-columns: 1fr;
+			gap: 0.35rem;
+		}
+
+		.hours-list li {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 0.15rem;
+		}
+
+		.route-list li,
+		.entry-list li {
+			grid-template-columns: 2rem minmax(0, 1fr);
+		}
+	}
+</style>
